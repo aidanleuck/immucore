@@ -167,6 +167,12 @@ func (s *State) LVMActivation(g *herd.Graph) error {
 	}))
 }
 
+func (s *State) MultipathActivation(g *herd.Graph) error {
+	return g.Add(cnst.OpMultipathActivate, herd.WithCallback(func(_ context.Context) error {
+		return internalUtils.ActivateMultipath()
+	}))
+}
+
 // RunKcrypt will run the UnlockAll method of kcrypt to unlock the encrypted partitions
 // Requires sysroot to be mounted as the kcrypt-challenger binary is not injected in the initramfs.
 func (s *State) RunKcrypt(g *herd.Graph, opts ...herd.OpOption) error {

@@ -312,6 +312,25 @@ func ActivateLVM() error {
 	return err
 }
 
+func ActivateMultipath() error {
+	// Start multipathd if not running
+	// This is needed for multipath activation to work
+	out, err := CommandWithPath("multipathd")
+    KLog.Logger.Debug().Str("out", out).Msg("multipathd start")
+    if err != nil {
+        KLog.Logger.Debug().Err(err).Msg("multipathd may already be running")
+    }
+
+	out, err = CommandWithPath("multipath -r")
+	KLog.Logger.Debug().Str("out", out).Msg("multipath -r")
+	if err != nil {
+		KLog.Logger.Err(err).Msg("multipath -r")
+	}
+	_, _ = CommandWithPath("udevadm --trigger")
+	_, _ = CommandWithPath("udevadm settle --timeout=30")
+	return err
+}
+
 // Force flushing the data to disk.
 func Sync() {
 	// wrapper isn't necessary, but leaving it here in case

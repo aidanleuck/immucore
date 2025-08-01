@@ -101,6 +101,7 @@ const (
 	OpUkiKernelModules     = "uki-kernel-modules"
 	OpWaitForSysroot       = "wait-for-sysroot"
 	OpLvmActivate          = "lvm-activation"
+	OpMultipathActivate    = "multipath-activation"
 	OpKcryptUnlock         = "unlock-all"
 	OpKcryptUpgrade        = "upgrade-kcrypt"
 	OpUkiKcrypt            = "uki-unlock"

@@ -13,6 +13,7 @@ import (
 func RegisterNormalBoot(s *state.State, g *herd.Graph) error {
 	var err error
 
+	s.LogIfError(s.MultipathActivation(g), "multipath activation")
 	s.LogIfError(s.LVMActivation(g), "lvm activation")
 
 	// Maybe LogIfErrorAndPanic ? If no sentinel, a lot of config files are not going to run
